@@ -1,0 +1,7 @@
+[
+  {"file": "intro.md", "title": "项目简介", "order": 1},
+  {"file": "how-to-use.md", "title": "使用指南", "order": 2},
+  {"file": "taxonomy.md", "title": "分类体系说明", "order": 3},
+  {"file": "faq.md", "title": "常见问题", "order": 4},
+  {"file": "acknowledgement.md", "title": "致谢与来源说明", "order": 5}
+]

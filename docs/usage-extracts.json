@@ -1,0 +1,1559 @@
+[
+  {
+    "full_name": "0x4m4/hexstrike-ai",
+    "category": "mcp",
+    "install": [
+      "git clone https://github.com/0x4m4/hexstrike-ai.git",
+      "pip3 install -r requirements.txt",
+      "sudo apt install chromium-browser chromium-chromedriver",
+      "sudo apt update && sudo apt install google-chrome-stable"
+    ],
+    "run": [
+      "gdb radare2 binwalk ghidra checksec strings objdump",
+      "python3 hexstrike_server.py",
+      "python3 hexstrike_server.py --debug",
+      "python3 hexstrike_server.py --port 8888"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"hexstrike-ai\": {\n      \"command\": \"python3\",\n      \"args\": [\n        \"/path/to/hexstrike-ai/hexstrike_mcp.py\",\n        \"--server\",\n        \"http://localhost:8888\"\n      ],\n      \"description\": \"HexStrike AI v6.0 - Advanced Cybersecurity Automation Platform\",\n      \"timeout\": 300,\n      \"disabled\": false\n    }\n  }\n}",
+      "~/.config/Claude/claude_desktop_config.json"
+    ],
+    "formats": [
+      "ELF",
+      "固件",
+      "Windows",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "Binary Ninja",
+      "radare2/rizin",
+      "GDB/LLDB",
+      "angr",
+      "mitmproxy/Burp",
+      "MCP"
+    ],
+    "prereq": [
+      "Binary Ninja - Commercial reverse engineering platform"
+    ]
+  },
+  {
+    "full_name": "0xhackerfren/frida-game-hacking-mcp",
+    "category": "mcp",
+    "install": [
+      "pip install frida-game-hacking-mcp",
+      "git clone https://github.com/0xhackerfren/frida-game-hacking-mcp.git",
+      "pip install -e .",
+      "pip install frida frida-tools mcp pillow",
+      "pip install pywin32"
+    ],
+    "run": [
+      "cd frida-game-hacking-mcp"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"frida-game-hacking\": {\n      \"command\": \"python\",\n      \"args\": [\"-m\", \"frida_game_hacking_mcp\"]\n    }\n  }\n}",
+      "claude_desktop_config.json"
+    ],
+    "formats": [
+      "EXE",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Frida",
+      "Cheat Engine",
+      "MCP"
+    ],
+    "prereq": [
+      "Python 3.10+",
+      "Frida 16.0+",
+      "pywin32, pillow (Windows, for screenshot features)"
+    ]
+  },
+  {
+    "full_name": "1llu50ry/Decompile",
+    "category": "skill",
+    "install": [
+      "curl -fsSL https://raw.githubusercontent.com/1llu50ry/Decompile/main/install.sh | sh",
+      "npm install -g https://github.com/1llu50ry/Decompile/releases/latest/download/decompile.tgz && decompile --help               # install the command permanently",
+      "git clone https://github.com/1llu50ry/decompile && cd decompile\nnpm install && npx tsc",
+      "--install-node"
+    ],
+    "run": [
+      "npx -y decompile@latest setup -i --npx",
+      "npx -y https://github.com/1llu50ry/Decompile/releases/latest/download/decompile.tgz setup",
+      "npx -y https://github.com/1llu50ry/Decompile/releases/latest/download/decompile.tgz setup -i                           # interactive picker (42 agents)\nnpx -y https://github.com/1llu50ry/Decompile/releases/latest/download/decompile.tgz setup --all-detected               # every detected agent\nnpx -y https://github.c...",
+      "docker compose up",
+      "B3[Cheat Engine · Frida]",
+      "decompile setup",
+      "setup -i",
+      "--version v0.0.1"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "APK",
+      "DEX",
+      "JAR",
+      "WASM",
+      ".so",
+      "DLL",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS"
+    ],
+    "prereq": [
+      "Aggregates 60+ RE / debug MCP backends behind one connection — smart_decompile picks IDA when running, falls back to Ghidra, then Binary Ninja, then radare2.",
+      "Needs Node.js 24+ for the MCP server (how to get it). Pick one:",
+      "RE programs into ~/.decompile/tools (~1.5 GB): Ghidra + Java 21, radare2, UPX, x64dbg (Windows),",
+      "our bridge plugins into IDA / Binary Ninja / Cheat Engine when those are installed (they are commercial, so not downloaded).",
+      "Zero-dependency Node TypeScript. No Python, no Ghidra, no IDA needed."
+    ]
+  },
+  {
+    "full_name": "2akouwu/reverify",
+    "category": "mcp",
+    "install": [
+      "pip install reverify        # pure-Python core; or \"reverify[full]\" for capstone+unicorn+lief",
+      "pip install reverify",
+      "pip install \"reverify[full]\"",
+      "pip install \"reverify[angr]\""
+    ],
+    "run": [
+      "python reverify/cli.py auto sample.bin --json\npython reverify/cli.py parse-pe sample.exe --json\npython reverify/cli.py disasm 90505831C0C3 --arch x86_64",
+      "python reverify/mcp_server.py",
+      "python benchmarks/prologue_prior.py"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      ".so",
+      "EXE",
+      "固件",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "Frida",
+      "Unicorn/Qiling",
+      "angr"
+    ],
+    "prereq": [
+      "value instead of asserting one, and \"depends_on\": [...] so a refuted root invalidates",
+      "The ledger); ledgers are also exposed as",
+      "hands the session off to a file and starts a fresh one, so long tasks don't drift or need",
+      "referenced from that routine*, *this code is reachable from the entry point* — need"
+    ]
+  },
+  {
+    "full_name": "AIshihzong/awesome-reverse-engineer-anything",
+    "category": "awesome",
+    "install": [
+      "npx rea-agents setup"
+    ],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "IPA",
+      "WASM",
+      ".so",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS"
+    ],
+    "prereq": [
+      "Commercial tools: IDA Pro, Hopper and JEB must be legally licensed. REA provides no licenses.",
+      "A community case needs evidence that REA was used (the README, the author's post or an official showcase). Otherwise it goes in \"The wider wave\".",
+      "Every REA tag needs a source: the project README, the author's post or the official showcase. Each one has an evidence row in Did it really use REA?."
+    ]
+  },
+  {
+    "full_name": "EncidXVII/claude-reverse-engineering-skill",
+    "category": "skill",
+    "install": [
+      "/plugin marketplace add EncidXVII/claude-reverse-engineering-skill\n/plugin install reverse-engineering@reverse-engineering-skill",
+      "claude plugin marketplace add EncidXVII/claude-reverse-engineering-skill\nclaude plugin install reverse-engineering@reverse-engineering-skill",
+      "git clone https://github.com/EncidXVII/claude-reverse-engineering-skill",
+      "npx skills add EncidXVII/claude-reverse-engineering-skill --skill reverse-engineering\nnpx skills add EncidXVII/claude-reverse-engineering-skill --skill reverse-engineering -a codex -a cursor   # pick agents\nnpx skills add EncidXVII/claude-reverse-engineering-skill --skill reverse-engineering -g                   # u...",
+      "npx skills add",
+      "pip install"
+    ],
+    "run": [
+      "I have a stripped ELF from a CTF (./crackme). What does the password check do?",
+      "python tests/test_scripts.py"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "APK",
+      "IPA",
+      "DEX",
+      "WASM",
+      ".so",
+      "DLL",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS"
+    ],
+    "prereq": [
+      "Required: Python 3.8+ and an agent with shell access.",
+      "Light on context. One short SKILL.md; the 14 playbooks load only when a task needs them, so the skill costs almost nothing until it's used.",
+      "Just describe the task — the skill loads automatically. No special syntax needed.",
+      "Every command in a playbook must be non-interactive."
+    ]
+  },
+  {
+    "full_name": "FuzzySecurity/kahlo-mcp",
+    "category": "mcp",
+    "install": [
+      "npm install"
+    ],
+    "run": [
+      "slice(data, start, end?)"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"frida-kahlo\": {\n      \"type\": \"stdio\",\n      \"command\": \"node\",\n      \"args\": [\n        \"C:/Your/Full/Path/k4hlo/kahlo-mcp/dist/index.js\"\n      ],\n      \"cwd\": \"C:/Your/Full/Path/k4hlo/kahlo-mcp\"\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"frida-kahlo\": {\n      \"command\": \"node\",\n      \"args\": [\"/Your/Full/Path/k4hlo/kahlo-mcp/dist/index.js\"],\n      \"cwd\": \"/Your/Full/Path/k4hlo/kahlo-mcp\"\n    }\n  }\n}"
+    ],
+    "formats": [
+      "Android",
+      "Windows",
+      "Web/JS",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": [
+      "Upload a frida-server binary to your device that matches the frida version in kahlo-mcp/package.json, then run it (ideally as root).",
+      "kahlo_adb_command (command[], device_id?, timeout_ms?): run an ADB command with the configured ADB binary. For root-only paths, wrap with su -c (e.g., ['shell','su','-c','ls /data/data/<pkg>']).",
+      "gating=\"spawn\" requires bootstrap (early hooks while app is suspended, then it resumes automatically)."
+    ]
+  },
+  {
+    "full_name": "JusticeRage/Gepetto",
+    "category": "plugin",
+    "install": [
+      "pip install ida-hcli\nhcli plugin install gepetto",
+      "[/path/to/python] -m pip install -r requirements.txt"
+    ],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "Windows",
+      "macOS",
+      "Linux",
+      "IDA Pro",
+      "Hex-Rays"
+    ],
+    "prereq": [
+      "Install the required packages to IDA's Python installation. Find which interpreter IDA is using by checking the following registry key:",
+      "Any local model exposed through Ollama (will not appear if Ollama is not running)",
+      "Any local model exposed through LM Studio (will not appear if LM Studio Developer server is not running)",
+      "are usually not free (although not very expensive) and you will need to set up a",
+      "providers are registered at load time, so a new key or a new file needs a",
+      "The plugin requires access to the HexRays decompiler to function."
+    ]
+  },
+  {
+    "full_name": "LING71671/open-reverselab",
+    "category": "workbench",
+    "install": [
+      "git clone --recurse-submodules https://github.com/LING71671/open-reverselab.git",
+      "uv sync --project tools/skills/mcp/ReverseLabToolsMCP",
+      "pnpm install --frozen-lockfile"
+    ],
+    "run": [
+      "python scripts/misc/kb_router.py \"JWT\" --track blue\npython scripts/misc/desktop_kb.py list --track both",
+      "uv run --project tools/skills/mcp/ReverseLabToolsMCP python scripts/misc/mcp_smoke_check.py --write-report\npython scripts/misc/lab_healthcheck.py\npython scripts/misc/ai_toolcheck.py --board misc",
+      "python scripts/misc/public_release_check.py"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "APK",
+      "EXE",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Ghidra",
+      "radare2/rizin",
+      "x64dbg",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": [
+      "Install Python 3.11 or newer and make the python command available on PATH. Windows also needs the Microsoft Edge WebView2 runtime.",
+      "With Node 22+, pnpm, Python, Rust, and the platform Tauri prerequisites installed:"
+    ]
+  },
+  {
+    "full_name": "LaurieWired/GhidraMCP",
+    "category": "mcp",
+    "install": [
+      "uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp --transport streamable-http --mcp-host 127.0.0.1 --mcp-port 8081 --ghidra-server http://127.0.0.1:8080/",
+      "pip install git+https://github.com/LaurieWired/GhidraMCP"
+    ],
+    "run": [
+      "uvx --python 3.13 --from \"ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP\" ghidra-mcp --headless --binary /path/to/target",
+      "support/gradle/gradlew buildNatives",
+      "cd extension && $GHIDRA_INSTALL_DIR/support/gradle/gradlew buildExtension",
+      "uv run ghidra-mcp",
+      "uv run pytest"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"ghidra\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"git+https://github.com/LaurieWired/GhidraMCP\",\n        \"ghidra-mcp\",\n        \"--ghidra-server\",\n        \"http://127.0.0.1:8080/\"\n      ]\n    }\n  }\n}",
+      "claude mcp add ghidra -- uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp --ghidra-server http://127.0.0.1:8080/",
+      ".vscode/mcp.json"
+    ],
+    "formats": [
+      "macOS",
+      "Ghidra",
+      "MCP"
+    ],
+    "prereq": [
+      "Install Ghidra 12.1.4",
+      "Install uv (or Python 3.10+ with pip install git+https://github.com/LaurieWired/GhidraMCP, then use ghidra-mcp as the command below)",
+      "Set GHIDRA_INSTALL_DIR to your Ghidra 12.1.4 directory",
+      "Build the extension with Gradle (Java 21) by running:",
+      "The generated zip file in extension/dist/ includes the built Ghidra plugin and its resources. These files are required for Ghidra to recognize the new extension."
+    ]
+  },
+  {
+    "full_name": "NationalSecurityAgency/ghidra",
+    "category": "tool",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [],
+    "prereq": []
+  },
+  {
+    "full_name": "RedRiveRR/reveng-nexus",
+    "category": "mcp",
+    "install": [
+      "uv venv \"$base\\venv\" --python 3.12"
+    ],
+    "run": [
+      "& $nx --config $cfg --check-config        # static diagnostics: missing paths, tools, env vars\n& $nx --config $cfg providers check       # starts each provider on its own (first run downloads pinned packages)\n& $nx --config $cfg analyze \"$env:USERPROFILE\\RevEngNexus\\workspace\\sample.elf\" --compare\n& $nx --config $cf...",
+      "reveng-nexus --config … serve --transport http --port 8765"
+    ],
+    "mcp": [
+      "claude mcp add --scope user reveng-nexus -- \"$env:LOCALAPPDATA\\RevEngNexus\\venv\\Scripts\\reveng-nexus.exe\" `\n    --config \"$env:LOCALAPPDATA\\RevEngNexus\\config\\providers.yaml\" serve\nclaude mcp get reveng-nexus      # expect: Status ✔ Connected",
+      ".mcp.json"
+    ],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "APK",
+      "DEX",
+      ".so",
+      "EXE",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro"
+    ],
+    "prereq": [
+      "Prerequisites: Python 3.11+ (3.12 tested), uv (provides uvx),",
+      "a JDK 21+, and Ghidra 12.x",
+      "model weights keep their own licences (GPL-3.0 for Binary Ninja MCP, none at all for"
+    ]
+  },
+  {
+    "full_name": "Wtrwx/vesper",
+    "category": "mcp",
+    "install": [
+      "uv sync --frozen --all-extras --no-editable"
+    ],
+    "run": [
+      ".venv/bin/vesper --config /absolute/path/to/vesper/vesper.local.toml"
+    ],
+    "mcp": [],
+    "formats": [
+      "Mach-O",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "IDA Pro",
+      "GDB/LLDB",
+      "Frida",
+      "Hex-Rays",
+      "MCP"
+    ],
+    "prereq": [
+      "The Python package includes the compiled Frida agent. Basic SSH, UI and runtime",
+      "inspection does not require Node.js, Theos or IDA. Rootless jailbreaks are the",
+      "From the repository root:",
+      "The summary contains session_id at the capture root and snapshot_id,",
+      "accessibility-container nodes when exposed. backend=\"accessibility\" selects",
+      "*screen UIKit points and need no Frida attach when no observation is requested.",
+      "with include_text: true when needed. Call frida_detach when finished.",
+      "primary target. ARM64e tweak builds require an appropriate Apple toolchain on"
+    ]
+  },
+  {
+    "full_name": "ZSA233/frida-analykit",
+    "category": "mcp",
+    "install": [
+      "uv tool install \"git+https://github.com/ZSA233/frida-analykit@stable\"",
+      "npm install"
+    ],
+    "run": [
+      "frida-analykit env create --frida-version 17.8.2 --name frida-17.8.2\nfrida-analykit env shell frida-17.8.2",
+      "adb devices",
+      "frida-analykit gen dev --work-dir ./my-agent\ncd ./my-agent",
+      "frida-analykit doctor --config ./config.toml",
+      "frida-analykit doctor fix --config ./config.toml\nfrida-analykit server boot --config ./config.toml",
+      "frida-analykit attach --config ./config.toml --build --repl",
+      "frida-analykit-mcp --config ./mcp.toml",
+      "AgentRuntime[\"zsa233/frida-analykit-agent<br/>注入的 runtime\"]",
+      "frida>=16.5.9,<18",
+      "frida-analykit doctor",
+      "frida-analykit spawn --config ./config.toml --build"
+    ],
+    "mcp": [],
+    "formats": [
+      "ELF",
+      "Android",
+      "iOS",
+      "Web/JS",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": [
+      "生成 TypeScript agent 工作区并安装依赖。"
+    ]
+  },
+  {
+    "full_name": "alphaSeclab/awesome-reverse-engineering",
+    "category": "awesome",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "APK",
+      "DEX",
+      "WASM",
+      ".so",
+      "DLL",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS",
+      "Windows"
+    ],
+    "prereq": [
+      "macOS/iXxx安全: Mach-O/越狱/LLDB/XCode/...",
+      "Android安全: HotFix/XPosed/Pack/Unpack/Emulator/Obfuscate",
+      "知名工具: IDA/Ghidra/x64dbg/OllDbg/WinDBG/CuckooSandbox/Radare2/BinaryNinja/DynamoRIO/IntelPin/Frida/QEMU/...",
+      "重复区段: DBI->IntelPin->工具->与其他工具交互->未分类 |DBI->Frida->工具->与其他工具交互->IDA |DBI->Frida->工具->与其他工具交互->BinaryNinja |",
+      "重复区段: IDA->插件->调试->DBI数据 |DBI->Frida->工具->与其他工具交互->IDA |DBI->Frida->工具->与其他工具交互->BinaryNinja |",
+      "重复区段: Apple->越狱->工具 |",
+      "重复区段: IDA->插件->调试->DBI数据 |DBI->IntelPin->工具->与其他工具交互->未分类 |DBI->Frida->工具->与其他工具交互->BinaryNinja |",
+      "[1521星][11m] [PS] joefitzgerald/packer-windows 使用Packer创建Vagrant boxes的模板"
+    ]
+  },
+  {
+    "full_name": "awesomerea/awesome-rea",
+    "category": "awesome",
+    "install": [
+      "npx rea-agents@latest setup"
+    ],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "APK",
+      "WASM",
+      ".so",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "b1ue3ky/awesome-ai-for-software-reverse-engineering",
+    "category": "awesome",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "WASM",
+      ".NET/IL2CPP",
+      "Android"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "bbylw/rea-cn",
+    "category": "rea",
+    "install": [
+      "npx rea-agents setup",
+      "npm install --global rea-agents",
+      "npx rea-agents@latest setup",
+      "npm install --global",
+      "bun add --global"
+    ],
+    "run": [
+      "npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --json",
+      "rea --help"
+    ],
+    "mcp": [],
+    "formats": [
+      "APK",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "Hopper",
+      "Hex-Rays",
+      "MCP"
+    ],
+    "prereq": [
+      "设置流程会向智能体注册 REA，并安装匹配的工作流指引。原生分析可以使用已有的 Hopper、Ghidra、IDA 或 Kuna；设置流程也可以在你批准后安装 Hopper。静态 JavaScript 分析不需要原生分析引擎。",
+      "如果需要经常使用，可以安装 rea 命令：",
+      "原生分析需要先配置分析提供方。原生命令、提供方选择、快照和脚本用法见 CLI 与 Evidence 指南。",
+      "Linux 系统要求",
+      "支持的格式与运行要求",
+      "深入的原生分析需要其中一个引擎。静态 JavaScript 和 .NET 检查不需要原生分析引擎。设置流程可以在你批准后安装 Hopper；Ghidra、IDA 和 Kuna 则使用已有安装。见提供方设置。",
+      "REA 会在操作需要时启动 Hopper。在 macOS 上，首次运行时可能会出现对话框，让你选择演示模式或激活许可证。见 Hopper 启动与故障排查。",
+      "可以先阅读网站上的实操指南。具体选项、前提条件和结果契约见："
+    ]
+  },
+  {
+    "full_name": "bethington/ghidra-mcp",
+    "category": "mcp",
+    "install": [
+      "uv tool install https://github.com/bethington/ghidra-mcp/releases/download/v7.1.0/ghidra_mcp_bridge-7.1.0-py3-none-any.whl",
+      "git clone https://github.com/bethington/ghidra-mcp.git",
+      "sudo apt update && sudo apt install -y openjdk-25-jdk maven python3 python3-pip python3-venv curl jq unzip",
+      "brew install openjdk@21 maven python ghidra"
+    ],
+    "run": [
+      "cd ghidra-mcp",
+      "python -m tools.setup preflight --ghidra-path \"F:\\ghidra_12.2_PUBLIC\"",
+      "python -m tools.setup ensure-prereqs --ghidra-path \"F:\\ghidra_12.2_PUBLIC\"\npython -m tools.setup build\npython -m tools.setup deploy --ghidra-path \"F:\\ghidra_12.2_PUBLIC\"",
+      "python -m tools.setup build\npython -m tools.setup deploy --ghidra-path \"F:\\ghidra_12.2_PUBLIC\"",
+      "python -m tools.setup --help",
+      "python -m tools.setup build",
+      "./gradlew buildExtension -PGHIDRA_INSTALL_DIR=/path/to/ghidra",
+      "mvn clean package assembly:single -DskipTests",
+      "python -m tools.setup preflight --ghidra-path ~/ghidra_12.2_PUBLIC",
+      "python -m tools.setup ensure-prereqs --ghidra-path ~/ghidra_12.2_PUBLIC\npython -m tools.setup build\npython -m tools.setup deploy --ghidra-path ~/ghidra_12.2_PUBLIC",
+      "python -m tools.setup install-ghidra-deps --ghidra-path ~/ghidra_12.2_PUBLIC",
+      "python -m tools.setup install-ghidra-deps \\"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"ghidra-mcp\": { \"command\": \"/home/<you>/.local/bin/bridge-mcp-ghidra\" }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"ghidra\": {\n      \"command\": \"/opt/homebrew/bin/uv\",\n      \"args\": [\"run\", \"--directory\", \"/path/to/ghidra-mcp\", \"bridge-mcp-ghidra\"]\n    }\n  }\n}",
+      "~/.cursor/mcp.json"
+    ],
+    "formats": [
+      "PE",
+      "JAR",
+      ".so",
+      "EXE",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Ghidra",
+      "GDB/LLDB",
+      "MCP"
+    ],
+    "prereq": [
+      "Java 25 LTS (OpenJDK recommended)",
+      "Ghidra 12.2",
+      "Python 3.10+ with uv (recommended) or pip + venv",
+      "pieces you need: the Ghidra extension (GhidraMCP-<version>.zip) and the MCP",
+      "Install the prerequisites: Ghidra 12.2,",
+      "needed, installs the extension, starts Ghidra, waits for MCP health, and runs",
+      "Apache Maven 3.9+ for the python -m tools.setup commands below (Maven is their default backend). Not needed if you build with the committed Gradle wrapper instead — see step 6",
+      "The Quickstart above needs"
+    ]
+  },
+  {
+    "full_name": "bootleg/ret-sync",
+    "category": "plugin",
+    "install": [
+      "apt install gradle"
+    ],
+    "run": [
+      "gradle -PGHIDRA_INSTALL_DIR=$GHIDRA_DIR"
+    ],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Windows",
+      "Ghidra",
+      "IDA Pro",
+      "Binary Ninja",
+      "x64dbg",
+      "WinDbg",
+      "GDB/LLDB",
+      "Hex-Rays"
+    ],
+    "prereq": [
+      "IDA and GDB plugins require a valid Python setup. Python 2 (>=2.7) and Python",
+      "IDA 9.2+ is required. For older versions please checkout project prior to ida9.2 tag from available Tags.",
+      "*ret-sync requires Binary Ninja version 2.2 at minimum as well as Python 3",
+      "(Python 2 is not supported).",
+      "(WinDbg/GDB/LLDB/OllyDbg/OllyDbg2/x64dbg) with a disassembler (IDA/Ghidra/Binary Ninja).",
+      "ext_bn/retsync: Binary Ninja plugin",
+      "C:\\Program Files\\IDA Pro 7.4\\plugins",
+      "E.g. ghidra_9.1_PUBLIC_20191104_retsync.zip is for Ghidra 9.1 Public."
+    ]
+  },
+  {
+    "full_name": "cellebrite-labs/ghidra-rpc",
+    "category": "skill",
+    "install": [
+      "uv tool install /path/to/ghidra-rpc"
+    ],
+    "run": [
+      "ghidra-rpc start --project /tmp/work.gpr --headless"
+    ],
+    "mcp": [],
+    "formats": [
+      "APK",
+      "DEX",
+      ".so",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Ghidra"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "crissyfield/super-trouper",
+    "category": "mcp",
+    "install": [
+      "brew install --cask crissyfield/tap/super-trouper",
+      "npm install -g @crissyfield/super-trouper",
+      "go install github.com/crissyfield/super-trouper@latest"
+    ],
+    "run": [
+      "export CGO_CFLAGS=\"-I/path/to/frida-core-devkit/include\"\nexport CGO_LDFLAGS=\"-L/path/to/frida-core-devkit/lib\""
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"super-trouper\": {\n      \"command\": \"super-trouper\"\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"super-trouper\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@crissyfield/super-trouper\"]\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"super-trouper\": {\n      \"command\": \"docker\",\n      \"args\": [\"run\", \"-i\", \"--rm\", \"ghcr.io/crissyfield/super-trouper\"]\n    }\n  }\n}"
+    ],
+    "formats": [
+      ".NET/IL2CPP",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": [
+      "Single Go binary — no Python, Node, or Frida CLI tooling required on your host",
+      "Powered by Frida 17.x — statically linked against Frida Core DevKit v17.23.3"
+    ]
+  },
+  {
+    "full_name": "cyberkaida/reverse-engineering-assistant",
+    "category": "mcp",
+    "install": [
+      "gradle install",
+      "claude plugin marketplace add cyberkaida/reverse-engineering-assistant"
+    ],
+    "run": [
+      "pyghidra.start()",
+      "launcher.start()"
+    ],
+    "mcp": [
+      "claude mcp add --scope user --transport http ReVa -- http://localhost:8080/mcp/message",
+      "{\n  \"mcp\": {\n    \"servers\": {\n      \"ReVa Assistant\": {\n        \"type\": \"http\",\n        \"url\": \"http://localhost:8080/mcp/message\"\n      }\n    }\n  }\n}",
+      "# Set Ghidra installation directory, this must always be in your environment\nexport GHIDRA_INSTALL_DIR=/path/to/ghidra\nuv tool install reverse-engineering-assistant\nclaude mcp add --scope user ReVa -- mcp-reva\n\nclaude -p \"Import /bin/ls with ReVa and tell me how it works\""
+    ],
+    "formats": [
+      "固件",
+      "Ghidra",
+      "MCP"
+    ],
+    "prereq": [
+      "and projects for you. Projects in headless mode are ephemeral (session-scoped) and automatically cleaned up. This is useful when you do not need the Ghidra UI and want ReVa",
+      "After installing the extension you need to activate it in two places:"
+    ]
+  },
+  {
+    "full_name": "dnakov/frida-mcp",
+    "category": "mcp",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [],
+    "prereq": []
+  },
+  {
+    "full_name": "fanximing111/Reverse-Engineering-Assistant-Prompt",
+    "category": "skill",
+    "install": [],
+    "run": [
+      "python tools/bin_info.py C:\\Windows\\System32\\notepad.exe"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      "EXE",
+      "Windows",
+      "Ghidra",
+      "IDA Pro",
+      "x64dbg",
+      "Frida",
+      "Unicorn/Qiling",
+      "angr"
+    ],
+    "prereq": [
+      "需要维护自有程序补丁与兼容性的开发者",
+      "Python ≥ 3.8 即可运行，无需安装任何第三方库。"
+    ]
+  },
+  {
+    "full_name": "gaasedelen/lighthouse",
+    "category": "plugin",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "Windows",
+      "macOS",
+      "Linux",
+      "IDA Pro",
+      "Binary Ninja",
+      "Frida",
+      "Hex-Rays"
+    ],
+    "prereq": [
+      "Lighthouse can be installed through the plugin manager on Binary Ninja, supporting v3.5 and newer.",
+      "Open Binary Ninja's plugin manager by navigating the following submenus:",
+      "Nag Vector35 to fix HLIL highlighting (bug) in Binary Ninja"
+    ]
+  },
+  {
+    "full_name": "gaasedelen/tenet",
+    "category": "plugin",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Ghidra",
+      "IDA Pro",
+      "Binary Ninja",
+      "Hex-Rays"
+    ],
+    "prereq": [
+      "This plugin is only supported for IDA 7.5 and newer.",
+      "Binary Ninja support"
+    ]
+  },
+  {
+    "full_name": "hkmodd/ps2-recomp-Agent-SKILL",
+    "category": "skill",
+    "install": [
+      "cmake --build",
+      "cmake --build build64"
+    ],
+    "run": [
+      "Start at Phase 0 — detect my build config and report before doing anything."
+    ],
+    "mcp": [],
+    "formats": [
+      "ELF",
+      "EXE",
+      "Windows",
+      "Ghidra",
+      "MCP"
+    ],
+    "prereq": [
+      "Python 3.x: Optional — only needed if using helper scripts.",
+      "Ghidra 11.4.2:",
+      "Crucial: Ensure mcp_config.json inside your AI environment (Cursor/Antigravity) is configured to connect to the local GhydraMCP server. This allows the *Agent* to drive Ghidra, not you!",
+      "Skill Placement: Place the ps2-recomp-Agent-SKILL/ folder inside your root PS2Recomp workspace, alongside ps2xRecomp and ps2xRuntime.",
+      "For the agent to work flawlessly, your machine must have the following ready:",
+      "Visual Studio (C++ Desktop Workload): Required for the MSBuild native tools and vcvars64 environment.",
+      "CMake: Ensure CMake is installed and available in your PATH. (Usually bundled with the VS CMake tools above).",
+      "Installed with the EmotionEngine Reloaded Plugin."
+    ]
+  },
+  {
+    "full_name": "index-login/MobileRE-Skill",
+    "category": "skill",
+    "install": [
+      "pip install -r requirements.txt"
+    ],
+    "run": [
+      "│               Frida 动态 Hook 模块（skill scripts/）        │",
+      "│  jadx-mcp  — AI 直接读 Java 源码反编译                      │\n│  ghidra-mcp — AI 直接反汇编/调试二进制                      │",
+      "│       ├── frida-mobile-security/   # 动态分析总控（Frida + jadx/ghidra MCP）",
+      "│       │   └── scripts/             # Frida JS 模块（由 frida -l 加载）",
+      "├── tools/                           # 独立工具（py/bat/jar，无 Frida 依赖）",
+      "│   ├── frida_run.py                 # 非交互 Frida 运行（无人值守）",
+      "│   ├── emu_setup.py / emu_setup_template.py  # 仿真 setup 助手库 / --setup 脚本骨架",
+      "├── kilo.json                       # MCP 配置（jadx-mcp / ghidra-mcp，本地保留，不入库）",
+      "adb push frida-server-<版本>-android-arm64 /data/local/tmp/fuckserver\nadb shell \"chmod 755 /data/local/tmp/fuckserver\"\nadb shell \"su -c '/data/local/tmp/fuckserver -D'\"",
+      "adb push AndKittyInjector /data/local/tmp/AndKittyInjector\nadb shell \"chmod 755 /data/local/tmp/AndKittyInjector\"",
+      "adb push gdbserver64 /data/local/tmp/gdbserver64\nadb shell \"chmod 755 /data/local/tmp/gdbserver64\""
+    ],
+    "mcp": [],
+    "formats": [
+      "ELF",
+      "Mach-O",
+      "APK",
+      "IPA",
+      "DEX",
+      ".so",
+      "Android",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "GDB/LLDB",
+      "Frida",
+      "jadx",
+      "Unicorn/Qiling"
+    ],
+    "prereq": [
+      "你只需要用一句话描述需求，AI 按决策树自动完成整个分析流程：",
+      "Dex2C/VMP 分析：hook 优先拿数据 → unidbg 复现算法 → Ghidra 伪代码，不需要 IDA 重工具",
+      "fsmon_run.py 与检测项均以 root（su -c）运行；fsmon 默认路径 /data/local/tmp/fsmon-android-arm64（--fsmon-path 覆盖）。",
+      "可观测 — 所有 hook 点必须有日志输出，不静默吞掉",
+      "最小权限 — 只 hook 需要的目标，不做全量扫描",
+      "可组合 — 模块通过 -l 参数自由组合，不互相依赖",
+      "可复现 — 脚本能在其他设备上跑，不依赖特定路径硬编码"
+    ]
+  },
+  {
+    "full_name": "ivRodriguezCA/RE-iOS-Apps",
+    "category": "tool",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [],
+    "prereq": []
+  },
+  {
+    "full_name": "keystone-engine/keypatch",
+    "category": "plugin",
+    "install": [
+      "pip install keystone-engine",
+      "pip install six"
+    ],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "Windows",
+      "macOS",
+      "Linux",
+      "IDA Pro",
+      "Hex-Rays"
+    ],
+    "prereq": [
+      "On Windows, the folder is at C:\\Program Files (x86)\\IDA 6.9\\plugins",
+      "Based on Python, so it is easy to install as no compilation is needed."
+    ]
+  },
+  {
+    "full_name": "ljagiello/ctf-skills",
+    "category": "skill",
+    "install": [
+      "npx skills add ljagiello/ctf-skills"
+    ],
+    "run": [
+      "bash scripts/install_ctf_tools.sh all",
+      "bash scripts/install_ctf_tools.sh python\nbash scripts/install_ctf_tools.sh pat\nbash scripts/install_ctf_tools.sh apt\nbash scripts/install_ctf_tools.sh brew\nbash scripts/install_ctf_tools.sh gems\nbash scripts/install_ctf_tools.sh go\nbash scripts/install_ctf_tools.sh manual",
+      "bash scripts/install_ctf_tools.sh --dry-run all",
+      "bash scripts/install_ctf_tools.sh --verify"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "APK",
+      "DEX",
+      "WASM",
+      ".NET/IL2CPP",
+      "Android",
+      "Windows",
+      "Linux",
+      "radare2/rizin",
+      "Unicorn/Qiling",
+      "mitmproxy/Burp",
+      "MCP"
+    ],
+    "prereq": [
+      "Two setup strategies depending on your workflow:",
+      "### Pre-install (recommended before competitions)",
+      "Use the central installer entrypoint:",
+      "Run a narrower mode when you only want one tool group:",
+      "Preview what would be installed (skips already-present packages):",
+      "Verify what's already installed:",
+      "Use --force to reinstall everything regardless of what's already present. Install logs are saved to ~/.ctf-tools/.",
+      "The full package lists now live in scripts/install_ctf_tools.sh."
+    ]
+  },
+  {
+    "full_name": "mandiant/flare-ida",
+    "category": "plugin",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "Mach-O",
+      "IDA Pro"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "miscusi-peek/cheatengine-mcp-bridge",
+    "category": "mcp",
+    "install": [
+      "pip install -r MCP_Server/requirements.txt",
+      "pip install mcp pywin32",
+      "python3 -m pip install -r MCP_Server/requirements-tcp.txt"
+    ],
+    "run": [
+      "python C:\\path\\to\\cheatengine-mcp-bridge\\MCP_Server\\ce_tcp_relay.py --host 127.0.0.1 --port 9876",
+      "python3 /path/to/cheatengine-mcp-bridge/MCP_Server/mcp_cheatengine.py",
+      "python MCP_Server/test_mcp.py"
+    ],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "DLL",
+      "EXE",
+      "Windows",
+      "Linux",
+      "Cheat Engine",
+      "MCP"
+    ],
+    "prereq": [
+      "You no longer need to be an expert. Just ask the right questions."
+    ]
+  },
+  {
+    "full_name": "morluto/rea",
+    "category": "rea",
+    "install": [
+      "npx rea-agents setup",
+      "npm install --global rea-agents",
+      "npx rea-agents@latest setup",
+      "npm install --global",
+      "bun add --global"
+    ],
+    "run": [
+      "npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --json",
+      "rea --help"
+    ],
+    "mcp": [],
+    "formats": [
+      ".so",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "Hopper",
+      "Hex-Rays",
+      "MCP"
+    ],
+    "prereq": [
+      "Build a local environment from a recorded web session or a Linux desktop app",
+      "so an agent can practice a task and check its result.",
+      "Build an RL environment with REA.",
+      "REA starts Hopper when an operation needs it. On macOS, a first-run dialog may",
+      "Hopper manually if needed. See"
+    ]
+  },
+  {
+    "full_name": "mrexodia/ida-pro-mcp",
+    "category": "mcp",
+    "install": [
+      "claude plugin marketplace add mrexodia/claude-marketplace",
+      "claude plugin install ida-pro-mcp@mrexodia",
+      "codex plugin marketplace add mrexodia/codex-marketplace",
+      "codex plugin add ida-pro-mcp@mrexodia",
+      "/plugins install https://github.com/mrexodia/ida-pro-mcp/tree/main",
+      "pip install https://github.com/mrexodia/ida-pro-mcp/archive/refs/heads/main.zip",
+      "ida-pro-mcp --install"
+    ],
+    "run": [
+      "uv run \"C:\\Program Files\\IDA Professional 9.3\\idalib\\python\\py-activate-idalib.py\"",
+      "uv run \"/Applications/IDA Professional 9.3.app/Contents/MacOS/idalib/python/py-activate-idalib.py\"",
+      "uv run \"/path/to/idapro-9.3/idalib/python/py-activate-idalib.py\"",
+      "uv run ida-pro-mcp --transport http://127.0.0.1:8744/sse",
+      "uv run idalib-mcp --host 127.0.0.1 --port 8745 path/to/executable",
+      "uv run idalib-mcp --host 127.0.0.1 --port 8745",
+      "uv run idalib-mcp --stdio",
+      "uv run idalib-mcp --stdio --max-workers 4"
+    ],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "EXE",
+      "Windows",
+      "macOS",
+      "Linux",
+      "IDA Pro",
+      "Hex-Rays",
+      "MCP"
+    ],
+    "prereq": [
+      "Python (3.11 or higher)",
+      "IDA Pro (8.3 or higher, 9 recommended), IDA Free is not supported",
+      "Use idapyswitch to switch to the newest Python version",
+      "Supported MCP Client (pick one you like)",
+      "Amazon Q Developer CLI",
+      "Augment Code",
+      "Claude",
+      "Claude Code"
+    ]
+  },
+  {
+    "full_name": "nesaon03/XYREVERSE",
+    "category": "skill",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      ".NET/IL2CPP",
+      "Windows",
+      "Ghidra",
+      "IDA Pro",
+      "x64dbg",
+      "WinDbg",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "noobexon1/FridaForge",
+    "category": "plugin",
+    "install": [
+      "pip install pytest build"
+    ],
+    "run": [
+      "python build/build.py         # writes dist/fridaforge-binja-*.zip, dist/fridaforge-ida-*.zip and dist/fridaforge-ghidra-*.zip",
+      "python build/bump_version.py X.Y.Z"
+    ],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "Android",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "Binary Ninja",
+      "Frida"
+    ],
+    "prereq": [
+      "*Generate Frida scripts directly from IDA Pro, Binary Ninja, and Ghidra. ⚡",
+      "🧰 Three hosts, one experience — identical features, hotkeys, and menus in IDA Pro, Binary Ninja, and Ghidra",
+      "Find your user plugins directory by running this in Binary Ninja's Python console:",
+      "Restart Binary Ninja.",
+      "Prerequisites: Ghidra 11.3 or later (PyGhidra ships bundled; no extra install needed)."
+    ]
+  },
+  {
+    "full_name": "qybaihe/bla",
+    "category": "blue",
+    "install": [
+      "npx bla-agents setup"
+    ],
+    "run": [
+      "npx bla-agents harden .            # writes a partial mirror to .bla-hardened/ — nothing ships yet\nnpx bla-agents harden . --apply    # ship it: replace the build output with the hardened files\nnpx bla-agents harden . --restore  # undo: put the original build output back",
+      "npx bla-agents benchmark",
+      "npm run build && npm test && node dist/cli.js benchmark\nnode scripts/verify-website.mjs"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "APK",
+      "DEX",
+      "WASM",
+      ".so",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "prereq": [
+      "These shields exist in-tree and are covered by unit tests / catalog drift checks, but the matching REA path requires external native debuggers/decompilers not installed on the CI runner:"
+    ]
+  },
+  {
+    "full_name": "rehan-remade/universal-modder",
+    "category": "skill",
+    "install": [
+      "uv tool install git+https://github.com/rehan-remade/universal-modder     # or: pipx install git+...",
+      "opencode plugin add"
+    ],
+    "run": [
+      "um kb search \"grand theft auto\"                 # before you start: prior art (works outside the repo too)"
+    ],
+    "mcp": [
+      ".cursor/mcp.json",
+      ".mcp.json",
+      ".vscode/mcp.json"
+    ],
+    "formats": [
+      ".so",
+      "DLL",
+      ".NET/IL2CPP",
+      "Windows",
+      "Linux",
+      "Ghidra",
+      "IDA Pro",
+      "Frida",
+      "Cheat Engine",
+      "dnSpy/ILSpy",
+      "MCP"
+    ],
+    "prereq": [
+      "You also need Git, Python 3.10+ and ffmpeg. uv is recommended. Blender is needed for 3D → sprite renders.",
+      "fal MCP server when FAL_KEY is set and none is configured. A clone doesn't need it. See"
+    ]
+  },
+  {
+    "full_name": "s4dp4nd4/frida-c2-mcp",
+    "category": "mcp",
+    "install": [],
+    "run": [],
+    "mcp": [
+      "gemini mcp add --transport http frida-c2-mcp http://<DEVICE_IP>:6767/mcp"
+    ],
+    "formats": [
+      "APK",
+      ".so",
+      "Android",
+      "iOS",
+      "Web/JS",
+      "Frida",
+      "jadx",
+      "MCP"
+    ],
+    "prereq": [
+      "An MCP server with streamable HTTP transport that runs Frida's dynamic instrumentation entirely on-device — no client-side tooling required.",
+      "Security controls (root/jailbreak detection, SSL pinning, etc.) are bypassed dynamically.",
+      "The iOS port required custom-compiling an entire Python 3.12 toolchain for arm64, since none of these packages were available for rootless jailbroken iOS:"
+    ]
+  },
+  {
+    "full_name": "songshikang0111/awesome-REA-cases",
+    "category": "awesome",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [],
+    "prereq": []
+  },
+  {
+    "full_name": "storytold/craft-anything",
+    "category": "rea",
+    "install": [
+      "sudo apt-get install build-essential libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev",
+      "git clone https://github.com/storytold/craft-anything && cd craft-anything",
+      "cargo install --path apps/craft-anything-cli         # the CLI, as `craft-anything-cli`",
+      "curl -fLO \"https://github.com/storytold/craft-anything/releases/download/v$ver/craft-anything-cli-$ver-macos-universal.zip\"",
+      "npm install --ignore-scripts"
+    ],
+    "run": [
+      "craft-anything-cli mcp                                        # serve them to any MCP client",
+      "cargo run --release -p craft-anything                # the desktop app",
+      "~/.local/bin/craft-anything-cli --version",
+      "xcrun stapler validate \"craft-anything-<ver>-macos-universal.dmg\"",
+      "craft-anything-cli setup"
+    ],
+    "mcp": [],
+    "formats": [
+      "WASM",
+      ".so",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "MCP"
+    ],
+    "prereq": [
+      "Requires Rust 1.97 or newer (a dependency needs it; rustup update). On Debian or Ubuntu,",
+      "320 tools, each one a CLI command and an MCP tool, so any agent can drive the same engine the app uses. No AI is needed to inspect.",
+      "Building needs a coding agent on your computer. Claude Code is supported first: Craft",
+      "the desktop app also needs:",
+      "Building needs a coding agent signed in on your computer (see AI); doctor says what's",
+      "Versions after 0.2.0 include the command-line tool in the app, so builds don't need the separate",
+      "zip. You only need it to use the command line without the app."
+    ]
+  },
+  {
+    "full_name": "tihanyin/REx-skill",
+    "category": "skill",
+    "install": [
+      "curl -fsSL https://claude.ai/install.sh | bash",
+      "curl -fsSL https://raw.githubusercontent.com/tihanyin/REx-skill/main/install.sh | sh",
+      "git clone https://github.com/tihanyin/REx-skill && cd REx-skill",
+      "git clone https://github.com/tihanyin/REx-skill 2>/dev/null || git -C REx-skill pull",
+      "curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install --no-confirm"
+    ],
+    "run": [
+      "./install.sh                              # into ~/.claude\n./install.sh --prefix ~/.config/claude    # somewhere else",
+      "nix develop ./devshell"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "Mach-O",
+      ".so",
+      "固件",
+      "macOS",
+      "Linux",
+      "Ghidra",
+      "radare2/rizin",
+      "GDB/LLDB",
+      "Frida",
+      "Unicorn/Qiling",
+      "angr"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "vmoranv/jshookmcp",
+    "category": "mcp",
+    "install": [
+      "pnpm install"
+    ],
+    "run": [
+      "\"MCP_TOOL_PROFILE\": \"search\"     // start here, ~3K tokens of metadata",
+      "pnpm start           # run the built server from dist/"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"jshook\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@jshookmcp/jshook@latest\"],\n      \"env\": {\n        \"MCP_TOOL_PROFILE\": \"search\",\n        \"npm_config_omit\": \"optional\"\n      }\n    }\n  }\n}",
+      "claude_desktop_config.json"
+    ],
+    "formats": [
+      "PE",
+      "APK",
+      "DEX",
+      "WASM",
+      ".so",
+      "Android",
+      "Windows",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "Frida",
+      "jadx",
+      "apktool",
+      "mitmproxy/Burp"
+    ],
+    "prereq": [
+      "Requirements: Node.js 22.22.2+, pnpm 10.x.",
+      "No global install needed — add to your MCP client config and you're ready.",
+      "packages. Remove npm_config_omit when those full-profile runtimes are required.",
+      "when you need every tool. coverage_report shows the active set on demand.",
+      "proxy_start auto-generates a local HTTPS interception CA when needed."
+    ]
+  },
+  {
+    "full_name": "woq/elang-re",
+    "category": "tool",
+    "install": [
+      "git clone <本仓库> elang-re; cd elang-re\npip install -e .[frida]          # 或者不装，直接 python elang-re.py ..."
+    ],
+    "run": [
+      "python elang-re.py parse $exe [--json out.json]          # 概览 / 支持库 / krnln / DLL 命令表 / 控件事件\npython elang-re.py dll-calls $exe --api WriteProcessMemory\npython elang-re.py dll-calls $exe --func _按钮1_被单击     # 某个事件函数里直接调的 DLL 命令",
+      "python elang-re.py dll-trace --pid 1234 --secs 120 [--skip Sleep,GetTickCount]\npython elang-re.py spy --pid 1234 --secs 180",
+      "│   ├── dll_trace.py          Frida：钩 Jmp_MCallDllCmd\n│   └── spy.py                Frida：钩 ntdll 跨进程写 / 申请 / 建线程",
+      "├── tests/test_sandbox.py     python tests/test_sandbox.py（ELANG_SAMPLE=<exe> 时加跑静态解析）"
+    ],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "DLL",
+      "EXE",
+      "Windows",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": [
+      "1,664 个控件 / 504 个事件函数；回灌 Ghidra 621 个函数名（含 80 个 DLL 薄包装）、312 条 DLL 注释，失败 0。"
+    ]
+  },
+  {
+    "full_name": "yetone/native-feel-skill",
+    "category": "skill",
+    "install": [
+      "npx skills add yetone/native-feel-skill -g"
+    ],
+    "run": [
+      "doesn't pass for a real Mac app. Where do I start?",
+      "native popovers, sub-200ms launch — Electron has a ceiling",
+      "- Cold-start budget?  (<100ms → build native instead)",
+      "- Extension ecosystem? (yes → need the Node layer)\n- Runway?             (<3mo → start on Electron)",
+      "│ Node backend      single long-lived process      │",
+      "Want to start with the seam — where to draw the cross-",
+      "└── ship-readiness.md                   # 75-item launch audit"
+    ],
+    "mcp": [],
+    "formats": [
+      ".so",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "zhaoxuya520/reverse-skill",
+    "category": "skill",
+    "install": [
+      "git clone https://github.com/zhaoxuya520/reverse-skill.git"
+    ],
+    "run": [
+      "powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/test-routing.ps1",
+      "powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/verify-routing-coherence.ps1",
+      "powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/smoke.ps1",
+      "powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/extract-summaries.ps1 -Check",
+      "│   ├── ida-reverse/ radare2/ reverse-engineering/ malware-analysis/"
+    ],
+    "mcp": [],
+    "formats": [
+      "ELF",
+      "APK",
+      ".so",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Ghidra",
+      "IDA Pro"
+    ],
+    "prereq": [
+      "Java / JDK — for jadx and apktool",
+      "Node.js 22.12+ — for JS toolchain and MCP servers",
+      "Python 3.x — for Frida and helper scripts",
+      "A code AI client — Claude Code, Codex, Cursor, OpenCode, or another compatible client",
+      "APK, ELF, JS, PCAP, and CTF tasks each need different playbooks"
+    ]
+  },
+  {
+    "full_name": "zhizhuodemao/frida-mcp",
+    "category": "mcp",
+    "install": [
+      "git clone http://git.dev.sh.ctripcorp.com/octopus/frida-mcp.git",
+      "pip install -r requirements.txt",
+      "pip install -e ."
+    ],
+    "run": [
+      "├── config.json           # Optional Frida server configuration",
+      "cd frida-mcp",
+      "adb push frida-server /data/local/tmp/\nadb shell \"chmod 755 /data/local/tmp/frida-server\"\nadb shell \"su -c /data/local/tmp/frida-server &\"",
+      "├── config.json           # 可选的 Frida 服务器配置",
+      "`config.json` 文件包含可选的 Frida 服务器配置：",
+      "adb shell ps | grep frida"
+    ],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"frida\": {\n      \"command\": \"python\",\n      \"args\": [\"C:\\\\Users\\\\YourName\\\\frida-mcp\\\\frida_mcp.py\"],\n      \"transport\": \"stdio\"\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"frida\": {\n      \"command\": \"python\",\n      \"args\": [\"/home/username/frida-mcp/frida_mcp.py\"],\n      \"transport\": \"stdio\"\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"frida\": {\n      \"command\": \"python\",\n      \"args\": [\"C:\\\\Users\\\\你的用户名\\\\frida-mcp\\\\frida_mcp.py\"],\n      \"transport\": \"stdio\"\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"frida\": {\n      \"command\": \"python\",\n      \"args\": [\"/home/用户名/frida-mcp/frida_mcp.py\"],\n      \"transport\": \"stdio\"\n    }\n  }\n}",
+      "%APPDATA%\\Claude\\claude_desktop_config.json",
+      "~/.config/claude/claude_desktop_config.json"
+    ],
+    "formats": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "Web/JS",
+      "Frida",
+      "MCP"
+    ],
+    "prereq": [
+      "Python 3.8+",
+      "Android 设备 (root)",
+      "The config.json file contains optional Frida server configuration:",
+      "server_port: Port for Frida server communication",
+      "查看 requirements.txt",
+      "requirements.txt: 传统依赖文件"
+    ]
+  },
+  {
+    "full_name": "zhizhuodemao/js-reverse-mcp",
+    "category": "mcp",
+    "install": [
+      "git clone https://github.com/zhizhuodemao/js-reverse-mcp.git",
+      "npm install"
+    ],
+    "run": [],
+    "mcp": [
+      "{\n  \"mcpServers\": {\n    \"js-reverse\": {\n      \"command\": \"npx\",\n      \"args\": [\"js-reverse-mcp\"]\n    }\n  }\n}",
+      "claude mcp add js-reverse npx js-reverse-mcp",
+      "codex mcp add js-reverse -- npx js-reverse-mcp",
+      "{\n  \"mcpServers\": {\n    \"js-reverse\": {\n      \"command\": \"node\",\n      \"args\": [\"/你的路径/js-reverse-mcp/build/src/index.js\"]\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"js-reverse-cloak\": {\n      \"command\": \"npx\",\n      \"args\": [\"js-reverse-mcp\", \"--cloak\"]\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"js-reverse\": {\n      \"command\": \"npx\",\n      \"args\": [\"js-reverse-mcp\"]\n    },\n    \"js-reverse-cloak\": {\n      \"command\": \"npx\",\n      \"args\": [\"js-reverse-mcp\", \"--cloak\"]\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"js-reverse\": {\n      \"command\": \"npx\",\n      \"args\": [\"js-reverse-mcp\", \"--isolated\"]\n    }\n  }\n}",
+      "{\n  \"mcpServers\": {\n    \"js-reverse\": {\n      \"command\": \"npx\",\n      \"args\": [\"js-reverse-mcp\", \"--browserUrl\", \"http://127.0.0.1:9222\"]\n    }\n  }\n}"
+    ],
+    "formats": [
+      ".NET/IL2CPP",
+      "macOS",
+      "Web/JS",
+      "MCP"
+    ],
+    "prereq": [
+      "Node.js v20.19 或更新版本",
+      "如果你还没有可用的模型 API，或者需要配置自定义 API 地址，可以参考：Claude Code / Codex 第三方模型 API 配置教程。",
+      "CDP 静默导航 —— 页面加载时不激活 Network.enable / Debugger.enable，请求/控制台收集只走 Playwright 监听器，直到某个工具显式需要 CDP 才激活",
+      "指纹浏览器（AdsPower、BitBrowser 等）的 CDP 端口是每次启动随机变化的，必须通过厂商 Local API 启动浏览器后再提取，操作步骤和示例脚本都在上面那篇文档里。",
+      "Chrome 稳定版",
+      "专用 Patchright 内核：默认依赖本项目独立维护的 Patchright fork，持续修复上游已知的共享实现特征",
+      "js-reverse-mcp 不再直接依赖 Patchright 的大众发行包，而是使用专门为本 MCP 编译发布的 @zhizhuodemao/patchright。这个 fork 会在独立仓库持续维护，并随本 MCP 的实际检测样本演进。",
+      "不再直接依赖 Patchright 大众发行包"
+    ]
+  },
+  {
+    "full_name": "zhuyansen/awesome-ai-reverse-engineering",
+    "category": "mcp",
+    "install": [],
+    "run": [],
+    "mcp": [],
+    "formats": [
+      "PE",
+      "ELF",
+      "APK",
+      "IPA",
+      "DEX",
+      "JAR",
+      ".so",
+      "EXE",
+      ".NET/IL2CPP",
+      "固件",
+      "Android",
+      "iOS",
+      "Windows",
+      "Linux"
+    ],
+    "prereq": []
+  },
+  {
+    "full_name": "zinja-coder/apktool-mcp-server",
+    "category": "mcp",
+    "install": [
+      "unzip apktool-mcp-server-<version>.zip",
+      "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "uv venv",
+      "uv pip install httpx fastmcp"
+    ],
+    "run": [
+      "https://apktool.org/docs/install",
+      "apktool -version",
+      "https://github.com/zinja-coder/apktool-mcp-server/releases",
+      "cd apktool-mcp-server"
+    ],
+    "mcp": [
+      "nano ~/.config/Claude/claude_desktop_config.json",
+      "{\n    \"mcpServers\": {\n        \"apktool-mcp-server\": {\n            \"command\": \"/<path>/<to>/uv\",\n            \"args\": [\n                \"--directory\",\n                \"</PATH/TO/>apktool-mcp-server/\",\n                \"run\",\n                \"apktool_mcp_server.py\"\n            ]\n        }\n    }\n}",
+      "%APPDATA%\\Claude\\claude_desktop_config.json",
+      "~/Library/Application Support/Claude/claude_desktop_config.json"
+    ],
+    "formats": [
+      "APK",
+      "DEX",
+      ".so",
+      ".NET/IL2CPP",
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux",
+      "jadx",
+      "apktool",
+      "smali",
+      "MCP"
+    ],
+    "prereq": []
+  }
+]

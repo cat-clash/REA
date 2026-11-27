@@ -1,0 +1,19 @@
+{
+  "beginMarker": "<!-- BEGIN:TABLE -->",
+  "endMarker": "<!-- END:TABLE -->",
+  "tableHeader": ["仓库", "★", "语言", "说明"],
+  "headingFmt": "### {0}（{1}）",
+  "emptyMark": "—",
+  "archivedMark": " ⚠️归档",
+  "categories": [
+    { "slug": "rea", "title": "同源 · 逆向一切" },
+    { "slug": "ai-mcp", "title": "AI + MCP 二进制分析" },
+    { "slug": "web", "title": "Web / JS 逆向" },
+    { "slug": "mobile", "title": "移动端 · Android / iOS" },
+    { "slug": "game", "title": "游戏 · 内存" },
+    { "slug": "skill", "title": "Agent Skill 包 · Prompt" },
+    { "slug": "awesome", "title": "Awesome 合集" },
+    { "slug": "tool", "title": "经典工具链" },
+    { "slug": "learn", "title": "学习 · 资源" }
+  ]
+}
