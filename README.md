@@ -343,7 +343,7 @@ MCP（Model Context Protocol）是让模型调用外部工具的协议，服务�
 ## 贡献
 
 1. 在 `repos.json` 追加一条（字段规范见 [CONTRIBUTING.md](CONTRIBUTING.md)）
-2. 本地跑 `pwsh scripts/update.ps1` 刷新 stars，再跑 `python scripts/build_readme.py` 重建表格
+2. 本地跑 `pwsh scripts/update.ps1` 刷新 stars，再跑 `python3 scripts/build_readme.py` 重建表格
 3. 提 PR，CI 校验 JSON 结构与链接可达性
 
 ---
